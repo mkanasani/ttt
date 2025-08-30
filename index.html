@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career and Business Dominance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(220, 38, 38, 0.08) 0%, transparent 50%);
+            animation: bgPulse 20s ease-in-out infinite;
+            z-index: -2;
+        }
+        
+        /* Grid pattern overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 10s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes bgPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 0.8; }
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            display: none;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(25, 25, 25, 0.95) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 100px rgba(220, 38, 38, 0.1),
+                inset 0 0 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.5);
+            color: #fff;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.4) 0%, rgba(220, 38, 38, 0.2) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        /* Slide indicator */
+        .slide-indicator {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            color: rgba(220, 38, 38, 0.8);
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+        }
+        
+        h3 {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: rgba(220, 38, 38, 0.9);
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(220, 38, 38, 0.8); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Cards and containers */
+        .card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(20, 20, 20, 0.8) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            animation: cardFloat 4s ease-in-out infinite;
+            animation-delay: calc(var(--index) * 0.1s);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(220, 38, 38, 0.5);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.2);
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 800;
+            color: #dc2626;
+            text-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+            animation: numberPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+        }
+        
+        /* Progress bars */
+        .progress-item {
+            margin: 20px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+            border-radius: 4px;
+            animation: fillProgress 2s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            animation: shimmer 2s linear infinite;
+        }
+        
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Floating elements */
+        .floating-icon {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.1;
+            animation: float 10s ease-in-out infinite;
+            color: #dc2626;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(90deg); }
+            50% { transform: translate(-20px, 20px) rotate(180deg); }
+            75% { transform: translate(40px, 10px) rotate(270deg); }
+        }
+        
+        /* Icon styles */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            font-size: 24px;
+            margin-right: 15px;
+            animation: iconRotate 4s ease-in-out infinite;
+        }
+        
+        @keyframes iconRotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+            animation: slideInLeft 0.8s ease-out forwards;
+            animation-delay: calc(var(--index) * 0.2s);
+            opacity: 0;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #dc2626;
+            border-radius: 50%;
+            margin-right: 20px;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.8); }
+        }
+        
+        /* Quotes */
+        .quote {
+            font-style: italic;
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-left: 4px solid #dc2626;
+            margin: 20px 0;
+            background: rgba(220, 38, 38, 0.05);
+            animation: quoteGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes quoteGlow {
+            0%, 100% { border-left-color: #dc2626; }
+            50% { border-left-color: #ef4444; }
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+        }
+        
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+            animation: tagFloat 3s ease-in-out infinite;
+            animation-delay: calc(var(--index) * 0.2s);
+        }
+        
+        @keyframes tagFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Center content helper */
+        .center {
+            text-align: center;
+        }
+        
+        /* Flex utilities */
+        .flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        /* Scrollbar styling */
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .slide::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(220, 38, 38, 0.3);
+            border-radius: 4px;
+        }
+        
+        .slide::-webkit-scrollbar-thumb:hover {
+            background: rgba(220, 38, 38, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-indicator">
+            <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
+        </div>
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="flex-center" style="height: 100%; justify-content: center;">
+                <div class="floating-icon" style="top: 10%; left: 10%;">⚡</div>
+                <div class="floating-icon" style="top: 20%; right: 15%;">🚀</div>
+                <div class="floating-icon" style="bottom: 15%; left: 20%;">💡</div>
+                <div class="floating-icon" style="bottom: 25%; right: 10%;">🎯</div>
+                
+                <h1>AI Career and Business<br>Dominance & Agency Mastery</h1>
+                <div class="subtitle">The Next Evolution</div>
+                <p style="color: rgba(255, 255, 255, 0.6); margin: 20px 0;">From Tools to Transformation</p>
+                
+                <div style="display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; justify-content: center;">
+                    <div class="tag" style="--index: 0">⚡ Prompts</div>
+                    <div class="tag" style="--index: 1">📈 Productivity</div>
+                    <div class="tag" style="--index: 2">🤖 Chatbots</div>
+                    <div class="tag" style="--index: 3">🎤 Voice Assistants</div>
+                    <div class="tag" style="--index: 4">⚙️ Automation</div>
+                    <div class="tag" style="--index: 5">👑 Career & Business Dominance</div>
+                </div>
+                
+                <div class="card" style="margin-top: 40px; text-align: center;">
+                    <p>You've mastered prompts, productivity, chatbots, voice assistants, and automation. Now we're connecting everything to build <strong style="color: #dc2626;">wealth</strong> and achieve <strong style="color: #dc2626;">career and business dominance</strong>.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Market Validation -->
+        <div class="slide">
+            <h2>Market Validation: The Billionaire AI Perspective</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 30px;">When the world's most successful investors and business leaders all agree on AI's transformative potential, it's time to pay attention</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <h3>What Billionaires Are Saying</h3>
+                    
+                    <div class="card" style="--index: 0">
+                        <div class="flex">
+                            <span class="icon">JD</span>
+                            <div>
+                                <strong>Jamie Dimon (JPMorgan)</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">CEO, $4.1T Assets Under Management</small>
+                            </div>
+                        </div>
+                        <p class="quote">"Compares AI to electricity and the printing press. His bank uses AI for fraud detection and customer service."</p>
+                    </div>
+                    
+                    <div class="card" style="--index: 1">
+                        <div class="flex">
+                            <span class="icon">BG</span>
+                            <div>
+                                <strong>Bill Gates</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Microsoft Co-founder, $128B Net Worth</small>
+                            </div>
+                        </div>
+                        <p class="quote">"Believes AI will be more important than mobile phones or the internet."</p>
+                    </div>
+                    
+                    <div class="card" style="--index: 2">
+                        <div class="flex">
+                            <span class="icon">MC</span>
+                            <div>
+                                <strong>Mark Cuban</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Entrepreneur, $5.4B Net Worth</small>
+                            </div>
+                        </div>
+                        <p class="quote">"Focuses on AI's importance for national security. Investing heavily in AI startups, especially defense-related."</p>
+                    </div>
+                    
+                    <div class="card" style="--index: 3">
+                        <div class="flex">
+                            <span class="icon">WB</span>
+                            <div>
+                                <strong>Warren Buffett</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Berkshire Hathaway, $118B Net Worth</small>
+                            </div>
+                        </div>
+                        <p class="quote">"Takes a cautious approach, comparing AI to the atomic bomb. Still investing in AI-using businesses."</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>AI's Economic Reality</h3>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">$7T</div>
+                        <div class="stat-label">Economic Impact</div>
+                        <small style="color: rgba(255, 255, 255, 0.5);">Goldman Sachs' prediction for AI's contribution to the global economy</small>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">35%</div>
+                        <div class="stat-label">Cost Reduction</div>
+                        <small style="color: rgba(255, 255, 255, 0.5);">Potential operational cost savings through AI implementation</small>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Productivity Boost</div>
+                        <small style="color: rgba(255, 255, 255, 0.5);">Potential increase in productivity with AI integration</small>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);">
+                        <h4 style="color: #dc2626; margin-bottom: 15px;">The Transformation Timeline</h4>
+                        <div class="timeline">
+                            <div class="timeline-item" style="--index: 0">
+                                <div class="timeline-dot"></div>
+                                <div><strong>2024</strong> → AI adoption doubles</div>
+                            </div>
+                            <div class="timeline-item" style="--index: 1">
+                                <div class="timeline-dot"></div>
+                                <div><strong>2025</strong> → 2/3 companies use AI daily</div>
+                            </div>
+                            <div class="timeline-item" style="--index: 2">
+                                <div class="timeline-dot"></div>
+                                <div><strong>2030</strong> → $7T economic impact</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 2px solid #dc2626; margin-top: 20px;">
+                <p style="font-size: 1.2em;">💡 <strong>The Billionaire Consensus</strong></p>
+                <p style="color: rgba(255, 255, 255, 0.8);">"AI will be more impactful than electricity and the industrial revolution combined"</p>
+                <p style="margin-top: 10px; color: #dc2626;">When billionaires agree, smart money follows. Your AI skills put you ahead of the biggest transformation in human history.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 3: The Convergence Opportunity -->
+        <div class="slide">
+            <h2>The Convergence Opportunity</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">While others master individual tools, you've created a convergence of capabilities across prompts, chatbots, voice assistants, and automation that positions you in the top 5% of the market.</p>
+            
+            <div style="display: flex; justify-content: center; margin: 40px 0; position: relative;">
+                <div style="position: relative; width: 500px; height: 500px;">
+                    <!-- Central circle -->
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 0 50px rgba(220, 38, 38, 0.5); animation: pulse 2s ease-in-out infinite;">
+                        <span style="font-size: 2em;">⭐</span>
+                        <strong style="margin-top: 10px;">Unique</strong>
+                        <strong>Advantage</strong>
+                    </div>
+                    
+                    <!-- Orbiting elements -->
+                    <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%); border: 1px solid rgba(139, 92, 246, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; animation: float 6s ease-in-out infinite;">
+                        <span style="font-size: 1.5em;">⚡</span>
+                        <small>Prompt</small>
+                        <small>Engineering</small>
+                    </div>
+                    
+                    <div style="position: absolute; top: 50%; right: 0; transform: translateY(-50%); width: 120px; height: 120px; background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%); border: 1px solid rgba(34, 197, 94, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; animation: float 6s ease-in-out infinite; animation-delay: 1s;">
+                        <span style="font-size: 1.5em;">🤖</span>
+                        <small>Chatbots</small>
+                    </div>
+                    
+                    <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(236, 72, 153, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; animation: float 6s ease-in-out infinite; animation-delay: 2s;">
+                        <span style="font-size: 1.5em;">🎤</span>
+                        <small>Voice Assistants</small>
+                    </div>
+                    
+                    <div style="position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 120px; height: 120px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%); border: 1px solid rgba(59, 130, 246, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; animation: float 6s ease-in-out infinite; animation-delay: 3s;">
+                        <span style="font-size: 1.5em;">📈</span>
+                        <small>Productivity</small>
+                    </div>
+                    
+                    <div style="position: absolute; top: 20%; left: 20%; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(251, 146, 60, 0.2) 0%, rgba(251, 146, 60, 0.1) 100%); border: 1px solid rgba(251, 146, 60, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; animation: float 6s ease-in-out infinite; animation-delay: 4s;">
+                        <span style="font-size: 1.5em;">⚙️</span>
+                        <small>Automation</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 40px;">
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">of professionals</div>
+                    <small style="color: rgba(255, 255, 255, 0.5);">lack this integrated skillset</small>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">5%</div>
+                    <div class="stat-label">have the advantage</div>
+                    <small style="color: rgba(255, 255, 255, 0.5);">that's where you are</small>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">🏆</div>
+                    <div class="stat-label">Opportunity Gap</div>
+                    <small style="color: rgba(255, 255, 255, 0.5);">Your competitive moat</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Skills-to-Income Multiplier -->
+        <div class="slide">
+            <h2>The Skills-to-Income Multiplier</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Your expanded AI toolkit including voice assistants and vibe coding directly translates to $100K-300K+ income opportunities</p>
+            
+            <div class="grid">
+                <div class="card" style="--index: 0">
+                    <div class="flex">
+                        <span class="icon">🤖</span>
+                        <div style="flex: 1;">
+                            <h4>Chatbot Skills</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Custom AI assistants, customer service bots, lead generation</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$5K-15K</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);"> per project</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="--index: 1">
+                    <div class="flex">
+                        <span class="icon">🎤</span>
+                        <div style="flex: 1;">
+                            <h4>Voice Assistant Skills</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Smart speakers, voice commerce, accessibility solutions</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$4K-12K</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);"> per project</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="--index: 2">
+                    <div class="flex">
+                        <span class="icon">🚀</span>
+                        <div style="flex: 1;">
+                            <h4>Vibe Coding Skills</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Natural language to code generation, rapid prototyping</p>
+                            <span class="tag" style="background: rgba(255, 59, 48, 0.2); border-color: rgba(255, 59, 48, 0.5); margin-top: 5px;">🔥 Emerging Trend</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$8K-25K</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);"> per MVP project</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="--index: 3">
+                    <div class="flex">
+                        <span class="icon">⚙️</span>
+                        <div style="flex: 1;">
+                            <h4>Automation Knowledge</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">AI Operations roles, workflow optimization, process automation</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$75K-120K</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);"> annual salary</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="--index: 4">
+                    <div class="flex">
+                        <span class="icon">⚡</span>
+                        <div style="flex: 1;">
+                            <h4>Prompt Engineering</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">AI content systems, optimization consulting, training</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$3K-8K</span>
+                        <span style="color: rgba(255, 255, 255, 0.6);"> per month retainer</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 30px; background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                <h3 style="color: #22c55e; text-align: center;">Income Potential Comparison</h3>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Traditional Skills</span>
+                        <span>$40K</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Basic AI Skills</span>
+                        <span>$80K</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Integrated AI Mastery + Voice + Vibe Coding</span>
+                        <span>$200K+</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, #22c55e 0%, #10b981 100%);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="center" style="margin-top: 30px;">
+                <p style="font-size: 1.2em; color: rgba(255, 255, 255, 0.9);">📊 Your expanded AI toolkit including voice assistants and vibe coding directly translates to <strong style="color: #22c55e;">$100K-300K+</strong> income opportunities</p>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Two-Track Advantage -->
+        <div class="slide">
+            <h2>The Two-Track Advantage</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Your AI skills create unique positioning advantages depending on your chosen path</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3);">
+                    <div class="center">
+                        <span class="icon" style="width: 80px; height: 80px; font-size: 40px; margin: 0 auto 20px;">🏢</span>
+                        <h3 style="color: #3b82f6;">Working Professional</h3>
+                        <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Leverage corporate insider knowledge</p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <div class="timeline-item" style="--index: 0">
+                            <span style="color: #3b82f6; margin-right: 10px;">👁️</span>
+                            <div>
+                                <strong>Insider Knowledge</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Understand real business pain points</small>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="--index: 1">
+                            <span style="color: #3b82f6; margin-right: 10px;">🔗</span>
+                            <div>
+                                <strong>Internal Networks</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Direct access to decision makers</small>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="--index: 2">
+                            <span style="color: #3b82f6; margin-right: 10px;">🛡️</span>
+                            <div>
+                                <strong>Risk Mitigation</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Test solutions with safety net</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); padding: 20px; border-radius: 50%; color: white; font-weight: bold; box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);">VS</div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                    <div class="center">
+                        <span class="icon" style="width: 80px; height: 80px; font-size: 40px; margin: 0 auto 20px;">🚀</span>
+                        <h3 style="color: #22c55e;">Entrepreneur</h3>
+                        <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Bridge employee needs & business solutions</p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <div class="timeline-item" style="--index: 0">
+                            <span style="color: #22c55e; margin-right: 10px;">👥</span>
+                            <div>
+                                <strong>Dual Perspective</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Understand both sides of the equation</small>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="--index: 1">
+                            <span style="color: #22c55e; margin-right: 10px;">🌐</span>
+                            <div>
+                                <strong>Market Flexibility</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Serve multiple industries and niches</small>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item" style="--index: 2">
+                            <span style="color: #22c55e; margin-right: 10px;">⚡</span>
+                            <div>
+                                <strong>Rapid Iteration</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Quick pivots and solution refinement</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); border: 2px solid rgba(139, 92, 246, 0.3); margin-top: 40px;">
+                <p style="font-size: 1.2em;">💡 Both paths leverage your unique position - choose the one that aligns with your goals and risk tolerance</p>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Market Reality Check -->
+        <div class="slide">
+            <h2>The Market Reality Check</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Current market data reveals significant income ceiling differences between employee and agency paths</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%); border: 2px solid rgba(239, 68, 68, 0.3);">
+                    <div class="tag" style="background: #ef4444; border: none; color: white; margin-bottom: 15px;">Income Ceiling</div>
+                    <h3 style="color: white;">👤 AI-Skilled Employee</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Corporate salary track</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Entry Level AI Roles</small>
+                            <div style="color: #fbbf24; font-size: 1.5em; font-weight: bold;">$65K - $85K</div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Mid-Level AI Operations</small>
+                            <div style="color: #fbbf24; font-size: 1.5em; font-weight: bold;">$85K - $120K</div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Senior AI Strategy</small>
+                            <div style="color: #fbbf24; font-size: 1.5em; font-weight: bold;">$120K - $180K</div>
+                        </div>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 20px; padding-top: 20px;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Typical Ceiling</small>
+                            <div style="color: #ef4444; font-size: 2.5em; font-weight: bold;">$180K</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p>⏰ Fixed schedule & vacation</p>
+                        <p>📈 Annual raises 3-8%</p>
+                        <p>🛡️ Benefits & job security</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                    <div class="tag" style="background: #22c55e; border: none; color: white; margin-bottom: 15px;">Unlimited Growth</div>
+                    <h3 style="color: white;">🚀 AI Agency Owner</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Service-based business</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Single Client Projects</small>
+                            <div style="color: #22c55e; font-size: 1.5em; font-weight: bold;">$5K - $25K</div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Monthly Retainers (3-5 clients)</small>
+                            <div style="color: #22c55e; font-size: 1.5em; font-weight: bold;">$15K - $40K/mo</div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Enterprise Contracts</small>
+                            <div style="color: #22c55e; font-size: 1.5em; font-weight: bold;">$50K - $200K+</div>
+                        </div>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 20px; padding-top: 20px;">
+                            <small style="color: rgba(255, 255, 255, 0.6);">Annual Potential</small>
+                            <div style="color: #22c55e; font-size: 2.5em; font-weight: bold;">$500K+</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p>♾️ Unlimited earning potential</p>
+                        <p>👥 Scale with team & systems</p>
+                        <p>🌍 Location independence</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="text-align: center;">Job Transformation Reality</h3>
+                <p class="center" style="color: rgba(255, 255, 255, 0.6); margin: 20px 0;">⚠️ 40% of companies plan workforce reductions due to AI, but many will move workers to new AI-enhanced roles</p>
+                
+                <div class="grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 30px;">
+                    <div class="stat-card">
+                        <div class="stat-number">73%</div>
+                        <div class="stat-label">Companies increasing AI budgets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$15B</div>
+                        <div class="stat-label">AI services market size</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2.3x</div>
+                        <div class="stat-label">Agency vs employee income multiplier</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">45%</div>
+                        <div class="stat-label">Annual market growth rate</div>
+                    </div>
+                </div>
+                
+                <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top: 30px;">
+                    <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);">
+                        <h4 style="color: #22c55e;">↑ Enhanced Jobs</h4>
+                        <p>👩‍⚕️ Healthcare workers</p>
+                        <p>📈 Marketing strategists</p>
+                        <p>💻 Software developers</p>
+                        <p>🎨 Creative professionals</p>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);">
+                        <h4 style="color: #ef4444;">↓ At-Risk Jobs</h4>
+                        <p>⌨️ Data entry clerks</p>
+                        <p>📋 Basic administrative roles</p>
+                        <p>⚖️ Paralegals</p>
+                        <p>↻ Repetitive task positions</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3); margin-top: 30px;">
+                <p style="font-size: 1.2em;">📊 The agency path offers 3-5x higher income potential but requires entrepreneurial risk tolerance</p>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Positioning Playbook -->
+        <div class="slide">
+            <h2>The Positioning Playbook</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Specific scripts and frameworks to position yourself as the AI expert in any context</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3);">
+                    <h3 style="color: #3b82f6;">🏢 Corporate Professional</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Becoming the "AI Person" at your company</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item" style="--index: 0">
+                            <div style="background: #3b82f6; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">1</div>
+                            <div>
+                                <strong>Identify Pain Points</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Map current inefficiencies in your department</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 1">
+                            <div style="background: #3b82f6; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">2</div>
+                            <div>
+                                <strong>Pilot Solutions</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Implement small AI improvements quietly</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 2">
+                            <div style="background: #3b82f6; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">3</div>
+                            <div>
+                                <strong>Document Results</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Quantify time/cost savings achieved</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 3">
+                            <div style="background: #3b82f6; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">4</div>
+                            <div>
+                                <strong>Present to Leadership</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Share wins and propose expansion</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <p class="quote" style="border-left-color: #3b82f6;">"I've been experimenting with AI automation in our workflow and achieved a <strong>40% reduction in processing time</strong>. I'd like to discuss scaling this across the department and potentially other teams."</p>
+                        <p class="quote" style="border-left-color: #3b82f6;">"Based on my AI implementation experience, I believe we could save <strong>$50K annually</strong> by optimizing our customer service with intelligent chatbots."</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                    <h3 style="color: #22c55e;">🚀 Entrepreneur</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Positioning skills as premium services</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item" style="--index: 0">
+                            <div style="background: #22c55e; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">1</div>
+                            <div>
+                                <strong>Define Niche</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Choose specific industry or problem focus</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 1">
+                            <div style="background: #22c55e; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">2</div>
+                            <div>
+                                <strong>Create Case Studies</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Document successful implementations</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 2">
+                            <div style="background: #22c55e; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">3</div>
+                            <div>
+                                <strong>Package Solutions</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Transform skills into service offerings</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="--index: 3">
+                            <div style="background: #22c55e; color: white; padding: 5px 10px; border-radius: 20px; margin-right: 15px;">4</div>
+                            <div>
+                                <strong>Premium Positioning</strong><br>
+                                <small style="color: rgba(255, 255, 255, 0.6);">Position as strategic transformation partner</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <p class="quote" style="border-left-color: #22c55e;">"We don't just build chatbots - we create <strong>AI Customer Experience Systems</strong> that increase satisfaction by 60% while reducing support costs by 45%."</p>
+                        <p class="quote" style="border-left-color: #22c55e;">"Our AI Automation Framework has helped 15+ companies achieve <strong>ROI within 90 days</strong>. We handle everything from strategy to implementation."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); border: 2px solid rgba(139, 92, 246, 0.3); margin-top: 30px;">
+                <h3 style="color: white;">🔑 Key Positioning Principles</h3>
+                <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                    <div>
+                        <p style="font-size: 1.5em;">📈</p>
+                        <strong>Lead with Results</strong><br>
+                        <small style="color: rgba(255, 255, 255, 0.6);">Always quantify your impact</small>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5em;">🎯</p>
+                        <strong>Solve Real Problems</strong><br>
+                        <small style="color: rgba(255, 255, 255, 0.6);">Focus on business pain points</small>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5em;">👑</p>
+                        <strong>Position as Expert</strong><br>
+                        <small style="color: rgba(255, 255, 255, 0.6);">You're the strategic advisor</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Portfolio Power Strategy -->
+        <div class="slide">
+            <h2>The Portfolio Power Strategy</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Leverage your existing work environment as a testing ground and client source for AI services</p>
+            
+            <div style="display: flex; justify-content: space-around; margin-bottom: 40px;">
+                <div class="card" style="flex: 1; margin: 0 10px; text-align: center;">
+                    <span class="icon" style="width: 80px; height: 80px; font-size: 40px; margin: 0 auto 15px;">🧪</span>
+                    <h4>Test & Refine</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Use your day job as a safe testing environment</p>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>• Pilot AI solutions internally</li>
+                        <li>• Gather real-world feedback</li>
+                        <li>• Iterate without client pressure</li>
+                        <li>• Build proof of concept</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; align-items: center;">
+                    <span style="color: #dc2626; font-size: 2em;">→</span>
+                </div>
+                
+                <div class="card" style="flex: 1; margin: 0 10px; text-align: center;">
+                    <span class="icon" style="width: 80px; height: 80px; font-size: 40px; margin: 0 auto 15px;">📈</span>
+                    <h4>Document Success</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Create compelling case studies from internal wins</p>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>• Quantify time/cost savings</li>
+                        <li>• Screenshot before/after</li>
+                        <li>• Collect testimonials</li>
+                        <li>• Build portfolio assets</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; align-items: center;">
+                    <span style="color: #dc2626; font-size: 2em;">→</span>
+                </div>
+                
+                <div class="card" style="flex: 1; margin: 0 10px; text-align: center;">
+                    <span class="icon" style="width: 80px; height: 80px; font-size: 40px; margin: 0 auto 15px;">🔗</span>
+                    <h4>Leverage Network</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Convert connections into paying clients</p>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>• Share success stories</li>
+                        <li>• Offer similar solutions</li>
+                        <li>• Get referrals from colleagues</li>
+                        <li>• Scale to other departments</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3);">
+                <h3 style="color: #3b82f6; text-align: center;">Real Portfolio Power Example</h3>
+                
+                <div style="display: flex; align-items: center; margin: 30px 0;">
+                    <span class="icon" style="width: 100px; height: 100px; font-size: 50px;">👤</span>
+                    <div style="flex: 1; margin-left: 20px;">
+                        <h4 style="color: white;">Sarah, Marketing Manager → AI Agency Owner</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6);">Fortune 500 Company → $180K/year Agency</p>
+                    </div>
+                </div>
+                
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <div>
+                        <h5 style="color: #3b82f6;">Phase 1: Internal Testing</h5>
+                        <p style="font-size: 0.9em;">Built chatbot for lead qualification, automated email sequences, created content generation workflows</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #3b82f6;">Phase 2: Documented Results</h5>
+                        <div style="margin-top: 10px;">
+                            <p style="color: #22c55e; font-weight: bold;">65% lead quality increase</p>
+                            <p style="color: #22c55e; font-weight: bold;">8 hours/week time saved</p>
+                            <p style="color: #22c55e; font-weight: bold;">$50K annual cost savings</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 style="color: #3b82f6;">Phase 3: Client Acquisition</h5>
+                        <p style="font-size: 0.9em;">Landed 3 clients from network, 2 referrals from colleagues, now serves 8 companies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="text-align: center;">Portfolio Strategy Benefits</h3>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">🛡️</span>
+                        <h4>Risk Mitigation</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Keep salary while building agency</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">🤝</span>
+                        <h4>Built-in Trust</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Colleagues already know your work quality</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">🚀</span>
+                        <h4>Faster Launch</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Skip the "cold start" problem</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">📊</span>
+                        <h4>Proven Results</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Real case studies from day one</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">🔗</span>
+                        <h4>Network Leverage</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Turn connections into clients</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span style="font-size: 2em;">⚙️</span>
+                        <h4>Refined Systems</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Battle-tested processes and workflows</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%); border: 2px solid rgba(251, 191, 36, 0.3); margin-top: 30px;">
+                <p style="font-size: 1.2em;">💡 Your current job isn't just income - it's your AI agency incubator</p>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Premium Service Stack -->
+        <div class="slide">
+            <h2>The Premium Service Stack</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Transform your basic AI skills into high-value offerings that command premium pricing</p>
+            
+            <div style="margin: 40px 0;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%); border: 2px solid rgba(251, 191, 36, 0.3); padding: 30px;">
+                    <div class="grid" style="grid-template-columns: 1fr auto 1fr; align-items: center;">
+                        <div>
+                            <h3 style="color: #fbbf24;">Basic Chatbot</h3>
+                            <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 15px;">Simple Q&A bot, basic responses</p>
+                            <ul style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">
+                                <li>• Pre-written responses</li>
+                                <li>• Limited conversation flow</li>
+                                <li>• Basic integration</li>
+                            </ul>
+                            <div style="margin-top: 20px;">
+                                <span style="color: #fbbf24; font-size: 2em; font-weight: bold;">$500-2K</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 0 30px;">
+                            <div style="font-size: 3em; color: #dc2626;">→</div>
+                            <div style="color: #dc2626; font-weight: bold; margin-top: 10px;">5-10x Price Multiplier</div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: #22c55e;">AI Customer Experience System</h3>
+                            <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 15px;">Intelligent conversation, CRM integration, analytics</p>
+                            <ul style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">
+                                <li>• Dynamic conversation AI</li>
+                                <li>• Multi-channel deployment</li>
+                                <li>• Advanced analytics & reporting</li>
+                                <li>• CRM/database integration</li>
+                                <li>• Ongoing optimization</li>
+                            </ul>
+                            <div style="margin-top: 20px;">
+                                <span style="color: #22c55e; font-size: 2em; font-weight: bold;">$10K-25K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%); border: 2px solid rgba(236, 72, 153, 0.3); padding: 30px; margin-top: 30px;">
+                    <div class="grid" style="grid-template-columns: 1fr auto 1fr; align-items: center;">
+                        <div>
+                            <h3 style="color: #ec4899;">Basic Voice Assistant</h3>
+                            <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 15px;">Simple voice commands, basic responses</p>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 0 30px;">
+                            <div style="font-size: 3em; color: #dc2626;">→</div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: #22c55e;">AI Voice Commerce Platform</h3>
+                            <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 15px;">Multi-platform voice ordering, personalized recommendations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: AI Resume Optimization -->
+        <div class="slide">
+            <h2>AI Resume Optimization Exercise</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Transform your resume from invisible to irresistible using 5 proven AI prompts</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div>
+                    <div class="card" style="--index: 0">
+                        <h3 style="color: #dc2626;">✋ Interactive Hook (30 sec)</h3>
+                        <p style="margin: 15px 0;">👋 Show of hands exercise</p>
+                        <p class="quote">"How many sent 50+ applications and heard... nothing?"</p>
+                        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">"That's exactly the problem. The resume game completely changed in 2025, but most people are still playing by 2020 rules."</p>
+                    </div>
+                    
+                    <div class="card" style="--index: 1">
+                        <h3 style="color: #fbbf24;">⚠️ The Problem (1 min)</h3>
+                        <div class="stat-card" style="padding: 15px; margin: 10px 0;">
+                            <span style="color: #ef4444; font-size: 1.5em; font-weight: bold;">75%</span> never reach human eyes
+                        </div>
+                        <div class="stat-card" style="padding: 15px; margin: 10px 0;">
+                            <span style="color: #ef4444; font-size: 1.5em; font-weight: bold;">6 seconds</span> average recruiter scan time
+                        </div>
+                        <div class="stat-card" style="padding: 15px; margin: 10px 0;">
+                            <span style="color: #ef4444;">Remote skills</span> now essential but missing
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="--index: 2">
+                        <h3 style="color: #22c55e;">🚀 The AI Advantage (45 sec)</h3>
+                        <p class="quote">"While everyone else struggles with outdated approaches, AI gives you an unfair advantage."</p>
+                        <p style="color: rgba(255, 255, 255, 0.7);">Not to write your resume FOR you, but to strategically optimize every element.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px;">5 Proven AI Prompts for 2025</h3>
+                    
+                    <div class="timeline-item" style="--index: 0">
+                        <div style="background: #dc2626; color: white; padding: 5px 12px; border-radius: 20px; margin-right: 15px;">1</div>
+                        <div>
+                            <strong>Job-Resume Analyzer & Optimizer</strong><br>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Perfect for live demos - immediate, visible results</small><br>
+                            <code style="color: #3b82f6; font-size: 0.8em;">"Analyze this job description against my resume and give me a strategic optimization plan..."</code>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" style="--index: 1">
+                        <div style="background: #dc2626; color: white; padding: 5px 12px; border-radius: 20px; margin-right: 15px;">2</div>
+                        <div>
+                            <strong>Achievement Amplifier</strong><br>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Transforms boring duties into compelling wins</small><br>
+                            <code style="color: #3b82f6; font-size: 0.8em;">"Convert duties into achievements: Action + Task + Result + Impact..."</code>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" style="--index: 2">
+                        <div style="background: #dc2626; color: white; padding: 5px 12px; border-radius: 20px; margin-right: 15px;">3</div>
+                        <div>
+                            <strong>ATS + Human Appeal Optimizer</strong><br>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Works for both robots and recruiters</small><br>
+                            <code style="color: #3b82f6; font-size: 0.8em;">"Optimize for ATS screening AND human attention in seconds..."</code>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" style="--index: 3">
+                        <div style="background: #dc2626; color: white; padding: 5px 12px; border-radius: 20px; margin-right: 15px;">4</div>
+                        <div>
+                            <strong>Professional Brand Creator</strong><br>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Builds your unique professional identity</small><br>
+                            <code style="color: #3b82f6; font-size: 0.8em;">"Create compelling brand and summary that makes me memorable..."</code>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" style="--index: 4">
+                        <div style="background: #dc2626; color: white; padding: 5px 12px; border-radius: 20px; margin-right: 15px;">5</div>
+                        <div>
+                            <strong>Modern Skills & Polish Finalizer</strong><br>
+                            <small style="color: rgba(255, 255, 255, 0.6);">Ensures natural sound + 2025 workplace skills</small><br>
+                            <code style="color: #3b82f6; font-size: 0.8em;">"Remove robotic language, add remote work skills, perfect the flow..."</code>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); margin-top: 20px;">
+                        <h4 style="color: white; text-align: center;">⭕ Live Demo Preview</h4>
+                        <div style="display: flex; justify-content: space-around; margin-top: 15px;">
+                            <div>
+                                <p style="color: #ef4444;">❌ Before</p>
+                                <p style="font-size: 0.9em; color: rgba(255, 255, 255, 0.6);">"Responsible for managing customer inquiries"</p>
+                            </div>
+                            <div>
+                                <p style="color: #22c55e;">✅ After</p>
+                                <p style="font-size: 0.9em; color: rgba(255, 255, 255, 0.9);">"Resolved 95% of customer inquiries within 24 hours, improving satisfaction by 40%"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); border: 2px solid rgba(139, 92, 246, 0.3); margin-top: 30px;">
+                <p style="font-size: 1.2em;">📥 <strong>Ready to Transform Your Resume?</strong></p>
+                <p style="color: rgba(255, 255, 255, 0.8);">Use these 5 prompts immediately - see results in minutes, not months</p>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Transition Tactics -->
+        <div class="slide">
+            <h2>The Transition Tactics</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Strategic approaches for evolving your career using your existing AI skill foundation</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3);">
+                    <h3 style="color: #3b82f6;">👤 Employee → Entrepreneur</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Building your agency while employed</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="border-left: 3px solid #3b82f6; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #3b82f6;">1-3 MONTHS</strong>
+                            <h4>Foundation Phase</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Test AI solutions internally, document results, build initial case studies</p>
+                            <span class="tag" style="background: rgba(59, 130, 246, 0.2); border-color: #3b82f6;">First Internal Win</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #3b82f6; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #3b82f6;">4-6 MONTHS</strong>
+                            <h4>Network Activation</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Share successes with colleagues, offer solutions to other departments, get first referrals</p>
+                            <span class="tag" style="background: rgba(59, 130, 246, 0.2); border-color: #3b82f6;">First External Client</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #3b82f6; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #3b82f6;">7-12 MONTHS</strong>
+                            <h4>Scale & Systematize</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Build repeatable processes, hire first contractor, reach $5K/month side income</p>
+                            <span class="tag" style="background: rgba(59, 130, 246, 0.2); border-color: #3b82f6;">Scalable System</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #dc2626; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #dc2626;">12+ MONTHS</strong>
+                            <h4>Full Transition</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">When agency income exceeds salary by 50%, make the leap to full-time entrepreneur</p>
+                            <span class="tag" style="background: rgba(220, 38, 38, 0.2); border-color: #dc2626;">Financial Freedom</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 8px;">
+                        <p>🟢 <strong>Risk Level: Low</strong></p>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Keep salary safety net</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                    <h3 style="color: #22c55e;">🚀 Freelancer → Agency Owner</h3>
+                    <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 20px;">Scaling from solo to team operation</p>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="border-left: 3px solid #22c55e; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #22c55e;">1-2 MONTHS</strong>
+                            <h4>Premium Positioning</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Rebrand from "freelancer" to "AI consultant", increase rates by 50-100%</p>
+                            <span class="tag" style="background: rgba(34, 197, 94, 0.2); border-color: #22c55e;">Rate Increase</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #22c55e; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #22c55e;">3-6 MONTHS</strong>
+                            <h4>Service Systematization</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Create standardized processes, templates, and delivery frameworks</p>
+                            <span class="tag" style="background: rgba(34, 197, 94, 0.2); border-color: #22c55e;">Repeatable Systems</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #22c55e; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #22c55e;">6-9 MONTHS</strong>
+                            <h4>Team Building</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Hire first contractor, delegate execution, focus on strategy and sales</p>
+                            <span class="tag" style="background: rgba(34, 197, 94, 0.2); border-color: #22c55e;">First Team Member</span>
+                        </div>
+                        
+                        <div style="border-left: 3px solid #dc2626; padding-left: 20px; margin: 20px 0;">
+                            <strong style="color: #dc2626;">9-18 MONTHS</strong>
+                            <h4>Agency Operations</h4>
+                            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Build 3-5 person team, establish recurring revenue, reach $50K+ monthly</p>
+                            <span class="tag" style="background: rgba(220, 38, 38, 0.2); border-color: #dc2626;">True Agency</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 8px;">
+                        <p>🟡 <strong>Risk Level: Medium</strong></p>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Existing client base provides stability</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="text-align: center; color: white;">Critical Success Factors for Both Paths</h3>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px;">
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>📈 Track and document all results</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>👥 Build strong professional network</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>⚙️ Systematize everything from day one</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>💰 Maintain 6-month expense buffer</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>📚 Continuously upgrade your skills</p>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 15px;">
+                        <p>🤝 Focus on long-term client relationships</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%); border: 2px solid rgba(251, 191, 36, 0.3); margin-top: 30px;">
+                <p style="font-size: 1.2em;">🎯 Success isn't about the perfect plan - it's about consistent execution of the right tactics</p>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Next Implementation Session -->
+        <div class="slide">
+            <h2>Your Next Implementation Session</h2>
+            <p class="center" style="color: rgba(255, 255, 255, 0.7); margin-bottom: 40px;">Apply one concept from today's session using your existing AI skills before next week</p>
+            
+            <h3 style="text-align: center; color: white; margin: 30px 0;">Choose Your Implementation Assignment</h3>
+            
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); border: 2px solid rgba(59, 130, 246, 0.3);">
+                    <div class="tag" style="background: #3b82f6; color: white; border: none; margin-bottom: 15px;">7 Days</div>
+                    <h4 style="color: #3b82f6;">🏢 Corporate Professional Assignment</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em; margin-bottom: 15px;">Become the AI person at your company</p>
+                    
+                    <div style="margin: 15px 0;">
+                        <div style="margin: 10px 0;">
+                            <strong>1</strong> Identify one inefficient process in your department<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Look for repetitive tasks that take 2+ hours weekly</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>2</strong> Create an AI solution prototype<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Use your existing skills to build a working demo</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>3</strong> Document time/cost savings achieved<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Quantify the impact with specific metrics</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>4</strong> Schedule meeting with your manager<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Present your solution and propose expansion</small>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(59, 130, 246, 0.1); padding: 10px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>Target:</strong> 30% time reduction</p>
+                        <p><strong>Goal:</strong> Management buy-in</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%); border: 2px solid rgba(34, 197, 94, 0.3);">
+                    <div class="tag" style="background: #22c55e; color: white; border: none; margin-bottom: 15px;">7 Days</div>
+                    <h4 style="color: #22c55e;">🚀 Entrepreneur Assignment</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em; margin-bottom: 15px;">Transform skills into premium service offering</p>
+                    
+                    <div style="margin: 15px 0;">
+                        <div style="margin: 10px 0;">
+                            <strong>1</strong> Choose one AI skill to package as premium service<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Focus on chatbots, automation, or content generation</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>2</strong> Create a case study from past work<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Document problem, solution, and quantified results</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>3</strong> Write premium service description<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Transform basic skill into "AI System" offering</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>4</strong> Reach out to 3 potential clients<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Use your network to schedule discovery calls</small>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(34, 197, 94, 0.1); padding: 10px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>Target:</strong> $5K+ service package</p>
+                        <p><strong>Goal:</strong> 1 qualified prospect</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); border: 2px solid rgba(139, 92, 246, 0.3);">
+                    <div class="tag" style="background: #8b5cf6; color: white; border: none; margin-bottom: 15px;">7 Days</div>
+                    <h4 style="color: #8b5cf6;">⭐ Universal Assignment</h4>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em; margin-bottom: 15px;">For anyone wanting to test the waters</p>
+                    
+                    <div style="margin: 15px 0;">
+                        <div style="margin: 10px 0;">
+                            <strong>1</strong> Audit your current AI tool usage<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">List all AI tools and how you use them</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>2</strong> Identify convergence opportunities<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Find ways to combine 2+ skills for bigger impact</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>3</strong> Create one integrated solution<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Build something that showcases skill convergence</small>
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <strong>4</strong> Share your results<br>
+                            <small style="color: rgba(255, 255, 255, 0.5);">Document and share with your network</small>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(139, 92, 246, 0.1); padding: 10px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>Target:</strong> Skill integration demo</p>
+                        <p><strong>Goal:</strong> Network recognition</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <h3 style="text-align: center; color: white;">Your Established Learning Cycle</h3>
+                <div style="display: flex; justify-content: center; align-items: center; margin-top: 30px;">
+                    <div class="card" style="text-align: center; padding: 20px;">
+                        <span style="font-size: 2em;">💡</span>
+                        <h4>Learn Concept</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Today's session content</p>
+                    </div>
+                    <span style="color: #dc2626; font-size: 2em; margin: 0 20px;">→</span>
+                    <div class="card" style="text-align: center; padding: 20px;">
+                        <span style="font-size: 2em;">⚡</span>
+                        <h4>Apply Immediately</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">This week's assignment</p>
+                    </div>
+                    <span style="color: #dc2626; font-size: 2em; margin: 0 20px;">→</span>
+                    <div class="card" style="text-align: center; padding: 20px;">
+                        <span style="font-size: 2em;">📊</span>
+                        <h4>Measure Results</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Document your progress</p>
+                    </div>
+                    <span style="color: #dc2626; font-size: 2em; margin: 0 20px;">↑</span>
+                    <div class="card" style="text-align: center; padding: 20px;">
+                        <span style="font-size: 2em;">⬆️</span>
+                        <h4>Level Up</h4>
+                        <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9em;">Next week's session</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card center" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 2px solid #dc2626; margin-top: 40px;">
+                <h3 style="color: #dc2626;">Maintain Your Momentum</h3>
+                <p style="font-size: 1.1em; margin: 15px 0;">You've built the skills. You understand the opportunity. Now it's time to take action and transform your AI knowledge into career dominance.</p>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(220, 38, 38, 0.1); border-radius: 8px;">
+                    <p style="color: #dc2626; font-weight: bold;">Next Session Preview:</p>
+                    <p style="color: rgba(255, 255, 255, 0.9);">Advanced Client Acquisition & Scaling Strategies</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            // Reset animations when slide changes
+            const activeSlide = slides[currentSlide - 1];
+            const animatedElements = activeSlide.querySelectorAll('[style*="animation"]');
+            animatedElements.forEach(el => {
+                const animation = el.style.animation;
+                el.style.animation = 'none';
+                setTimeout(() => {
+                    el.style.animation = animation;
+                }, 10);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
